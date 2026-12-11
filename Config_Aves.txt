@@ -1,0 +1,11 @@
+
+
+https://github.com/AntonioR2D2/Aves_insectivoras_web.git
+
+// Etiquetas Thymeleaf:
+
+<nav>
+	<a th:href="@{/bienvenidos}">Inicio</a>
+	<a th:href="@{/productos}">Productos</a>
+	<a th:href="@{/contacto}">Contacto</a>
+</nav>
