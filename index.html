@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aves Insectívoras de Andalucía</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --verde: #244b38;
+  --verde-claro: #779477;
+  --crema: #f4f0e5;
+  --tierra: #bd9169;
+  --oscuro: #1c3025;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--crema);
+  color: var(--oscuro);
+}
+
+section {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  position: relative;
+  padding: 35px 8%;
+  overflow: hidden;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 22px 8%;
+  z-index: 1000;
+  background: rgba(36, 75, 56, 0.95);
+  backdrop-filter: blur(10px);
+  color: white;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+nav a {
+  text-decoration: none;
+  color: inherit;
+  margin-left: 25px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--tierra);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--verde);
+  color: white;
+  padding: 15px 27px;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 25px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--tierra);
+  transform: translateY(-3px);
+}
+
+/* PANTALLA 1 */
+
+#inicio {
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(15,35,25,.85), rgba(15,35,25,.15)),
+    url('https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+  color: white;
+}
+
+.hero-content {
+  max-width: 700px;
+  margin-top: 50px;
+}
+
+.etiqueta {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #d7c6a5;
+  margin-bottom: 25px;
+}
+
+.hero-content h1 {
+  font-size: clamp(45px, 7vw, 85px);
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
+
+.hero-content p {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 540px;
+  color: #f0eee6;
+}
+
+.numero {
+  position: absolute;
+  bottom: 35px;
+  right: 8%;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+/* PANTALLA 2 */
+
+#especies {
+  background: var(--crema);
+  padding-top: 100px;
+}
+
+.cabecera {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.cabecera .etiqueta {
+  color: var(--verde-claro);
+}
+
+.cabecera h2 {
+  font-size: clamp(35px, 5vw, 55px);
+  color: var(--verde);
+  margin-bottom: 15px;
+}
+
+.cabecera p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+  color: #657365;
+}
+
+.grid-aves {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.ave {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,.06);
+  transition: .3s;
+}
+
+.ave:hover {
+  transform: translateY(-8px);
+}
+
+.ave img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.ave-info {
+  padding: 20px;
+}
+
+.ave-info h3 {
+  color: var(--verde);
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.nombre-cientifico {
+  font-style: italic;
+  color: var(--tierra);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.ave-info p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #687368;
+}
+
+.tag {
+  display: inline-block;
+  background: #e8eee5;
+  color: var(--verde);
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+/* PANTALLA 3 */
+
+#conservacion {
+  background: var(--verde);
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.contenido-final {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+  max-width: 1200px;
+  margin: 60px auto 0;
+}
+
+.contenido-final img {
+  width: 100%;
+  height: 490px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.contenido-final h2 {
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.1;
+  margin-bottom: 25px;
+}
+
+.contenido-final p {
+  color: #d5dfd4;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.contenido-final ul {
+  list-style: none;
+}
+
+.contenido-final li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+  color: #e3e9df;
+}
+
+.contenido-final li::before {
+  content: "✦";
+  color: #d1ad7c;
+  margin-right: 12px;
+}
+
+#conservacion .btn {
+  background: #d1ad7c;
+  color: var(--oscuro);
+}
+
+#conservacion .btn:hover {
+  background: white;
+}
+
+footer {
+  position: absolute;
+  bottom: 25px;
+  left: 8%;
+  font-size: 11px;
+  color: #bdcbbd;
+}
+
+.numero-final {
+  position: absolute;
+  bottom: 25px;
+  right: 8%;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+  .grid-aves {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #especies {
+    padding-bottom: 60px;
+  }
+
+  .contenido-final {
+    gap: 30px;
+  }
+}
+
+@media(max-width: 600px) {
+  section {
+    padding: 30px 6%;
+  }
+
+  nav {
+    left: 6%;
+    right: 6%;
+  }
+
+  nav a {
+    margin-left: 10px;
+    font-size: 11px;
+  }
+
+  .grid-aves {
+    grid-template-columns: 1fr;
+  }
+
+  .ave img {
+    height: 230px;
+  }
+
+  .contenido-final {
+    grid-template-columns: 1fr;
+    margin-top: 70px;
+    padding-bottom: 45px;
+  }
+
+  .contenido-final img {
+    height: 250px;
+  }
+
+  #conservacion {
+    padding-top: 50px;
+    padding-bottom: 70px;
+  }
+
+  .numero-final, footer {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA 1: INICIO -->
+
+<section id="inicio">
+
+<nav>
+  <div class="logo">✦ AVES DE ANDALUCÍA</div>
+  <div>
+    <a href="#inicio">Inicio</a>
+    <a href="#especies">Especies</a>
+    <a href="#conservacion">Conservación</a>
+  </div>
+</nav>
+
+<div class="hero-content">
+  <div class="etiqueta">Naturaleza · Biodiversidad · Andalucía</div>
+
+  <h1>Pequeñas aves,<br>grandes aliadas.</h1>
+
+  <p>
+    Descubre el fascinante mundo de las aves insectívoras
+    de Andalucía, guardianas de nuestros ecosistemas y
+    grandes aliadas en el equilibrio de la naturaleza.
+  </p>
+
+  <a href="#especies" class="btn">Descubrir las especies →</a>
+</div>
+
+<div class="numero">01 / 03</div>
+
+</section>
+
+
+<!-- PANTALLA 2: ESPECIES -->
+
+<section id="especies">
+
+<div class="cabecera">
+  <div class="etiqueta">Nuestra biodiversidad</div>
+  <h2>Conoce a sus protagonistas</h2>
+  <p>
+    Andalucía alberga una gran variedad de aves que se alimentan
+    principalmente de insectos. Estas son algunas de ellas.
+  </p>
+</div>
+
+<div class="grid-aves">
+
+  <article class="ave">
+    <img src="https://images.unsplash.com/photo-1687446751006-0c603b36d543?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Ave en la naturaleza">
+    <div class="ave-info">
+      <h3>Golondrina común</h3>
+      <div class="nombre-cientifico">Hirundo rustica</div>
+      <p>Experta voladora que captura moscas y pequeños insectos durante sus vuelos.</p>
+      <span class="tag">Aérea</span>
+    </div>
+  </article>
+
+  <article class="ave">
+    <img src="https://images.unsplash.com/photo-1641746104420-5f23d48ec3e1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Ave posada en una rama">
+    <div class="ave-info">
+      <h3>Petirrojo europeo</h3>
+      <div class="nombre-cientifico">Erithacus rubecula</div>
+      <p>Pequeña ave de pecho anaranjado que busca insectos entre la vegetación y el suelo.</p>
+      <span class="tag">Bosques y jardines</span>
+    </div>
+  </article>
+
+  <article class="ave">
+    <img src="https://images.unsplash.com/photo-1688398563157-012a1fc3c024?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Pájaro volando">
+    <div class="ave-info">
+      <h3>Vencejo común</h3>
+      <div class="nombre-cientifico">Apus apus</div>
+      <p>Pasa gran parte de su vida en el aire capturando pequeños insectos voladores.</p>
+      <span class="tag">Aérea</span>
+    </div>
+  </article>
+
+  <article class="ave">
+    <img src="https://plus.unsplash.com/premium_photo-1707563216044-5232cde1f841?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Ave silvestre">
+    <div class="ave-info">
+      <h3>Abejaruco europeo</h3>
+      <div class="nombre-cientifico">Merops apiaster</div>
+      <p>De vivos colores, captura abejas, avispas y otros insectos en pleno vuelo.</p>
+      <span class="tag">Espacios abiertos</span>
+    </div>
+  </article>
+
+</div>
+
+<div class="numero">02 / 03</div>
+
+</section>
+
+
+<!-- PANTALLA 3: CONSERVACIÓN -->
+
+<section id="conservacion">
+
+<div class="contenido-final">
+
+  <div>
+    <div class="etiqueta">Un compromiso con la naturaleza</div>
+
+    <h2>Protegerlas es proteger nuestro futuro.</h2>
+
+    <p>
+      Las aves insectívoras cumplen una función esencial:
+      ayudan a controlar las poblaciones de insectos y
+      contribuyen al equilibrio de los ecosistemas.
+    </p>
+
+    <p>
+      La pérdida de hábitats, el uso de pesticidas y la
+      disminución de insectos amenazan su supervivencia.
+      Su protección es responsabilidad de todos.
+    </p>
+
+    <ul>
+      <li>Evita el uso innecesario de pesticidas.</li>
+      <li>Conserva árboles, setos y espacios naturales.</li>
+      <li>Respeta los nidos y refugios de las aves.</li>
+      <li>Colabora con proyectos de conservación.</li>
+    </ul>
+
+    <a href="https://seo.org/" target="_blank" class="btn">
+      Descubre cómo ayudar →
+    </a>
+  </div>
+
+  <div>
+    <img
+      src="https://images.unsplash.com/photo-1592888320559-4544ed5bda71?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+      alt="Bosque natural andaluz">
+  </div>
+
+</div>
+
+<footer>
+  PROYECTO DE DIVULGACIÓN AMBIENTAL · ANDALUCÍA
+</footer>
+
+<div class="numero-final">03 / 03</div>
+
+</section>
+
+</body>
+</html>
